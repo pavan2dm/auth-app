@@ -1,6 +1,6 @@
-import axios from "./api/axios";
+import axios from "../api/axios.js";
 import {useContext, useEffect, useRef, useState} from "react";
-import AuthContext from "./context/AuthProvider.jsx";
+import AuthContext from "../context/AuthProvider.jsx";
 
 const SIGN_IN_URL = '/login';
 
