@@ -1,9 +1,11 @@
 import axios from "./api/axios";
-import {useEffect, useRef, useState} from "react";
+import {useContext, useEffect, useRef, useState} from "react";
+import AuthContext from "./context/AuthProvider.jsx";
 
 const SIGN_IN_URL = '/login';
 
 const Login = () => {
+    const { setAuth } = useContext(AuthContext);
     const userRef = useRef(null);
     const errorRef = useRef(null);
 
@@ -24,7 +26,7 @@ const Login = () => {
     const handleSubmit = async e => {
         e.preventDefault();
         try {
-            await axios.post(
+            const response = await axios.post(
                 SIGN_IN_URL,
                 JSON.stringify({
                     userName: user,
@@ -33,6 +35,9 @@ const Login = () => {
                 {
                     headers: { 'Content-Type': 'application/json' }
                 });
+            console.log(response);
+            const { roles,  accessToken } = response?.data;
+            setAuth({ user, pwd, roles, accessToken });
             setSuccess(true);
             setUser('');
             setPwd('');
@@ -40,6 +45,8 @@ const Login = () => {
             console.log(err);
             if (!err?.response) {
                 setErrorMsg('No Server Response');
+            } else if (err.response?.status === 400) {
+                setErrorMsg('Missing Username or Password');
             } else if (err.response?.status === 401) {
                 setErrorMsg('Invalid Credentials');
             } else {
