@@ -8,7 +8,7 @@ const Home = () => {
 
     const logout = async () => {
         setAuth({});
-        navigate('/login');
+        navigate('/linkpage');
     }
 
     return <section>
@@ -24,7 +24,7 @@ const Home = () => {
         <br/>
         <Link to="/linkpage">Go to Links page</Link>
         <div className="flexGrow">
-            <button onClose={logout}>Sign Out</button>
+            <button onClick={logout}>Sign Out</button>
         </div>
     </section>
 }
