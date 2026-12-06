@@ -8,6 +8,8 @@ import Admin from "./components/Admin.jsx";
 import Lounge from "./components/Lounge.jsx";
 import Home from "./components/Home.jsx";
 import Missing from "./components/Missing.jsx";
+import RequireAuth from "./components/RequireAuth.jsx";
+import LinkPage from "./components/LinkPage.jsx";
 
 export default function App() {
   return (
@@ -16,13 +18,22 @@ export default function App() {
               {/*public routes*/}
               <Route path="login" element={<Login />} />
               <Route path="register" element={<Register />} />
+              <Route path="linkpage" element={<LinkPage />} />
               <Route path="unauthorized" element={<Unauthorized />} />
 
               {/*protected routes*/}
-              <Route path="/" element={<Home />} />
-              <Route path="editor" element={<Editor />} />
-              <Route path="admin" element={<Admin />} />
-              <Route path="lounge" element={<Lounge />} />
+              <Route element={<RequireAuth allowedRoles={["read", "edit", "admin"]} />}>
+                  <Route path="/" element={<Home />} />
+              </Route>
+              <Route element={<RequireAuth allowedRoles={["edit"]} />}>
+                  <Route path="editor" element={<Editor />} />
+              </Route>
+              <Route element={<RequireAuth allowedRoles={["admin"]} />}>
+                  <Route path="admin" element={<Admin />} />
+              </Route>
+              <Route element={<RequireAuth allowedRoles={["edit", "admin"]} />}>
+                  <Route path="lounge" element={<Lounge />} />
+              </Route>
 
               {/*catch all*/}
               <Route path="*" element={<Missing />} />

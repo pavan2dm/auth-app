@@ -1,3 +1,4 @@
-npm in @fortawesome/fontawesome-svg-core @fortawesome/react-fontawesome @fortawesome/free-solid-svg-icons
-npm i axios
-npm i react-router
+- https://github.com/gitdagray/react_protected_routes
+- npm in @fortawesome/fontawesome-svg-core @fortawesome/react-fontawesome @fortawesome/free-solid-svg-icons
+- npm i axios
+- npm i react-router

@@ -1,5 +1,32 @@
+import { useNavigate, Link } from "react-router";
+import { useContext } from "react";
+import AuthContext from "../context/AuthProvider.jsx";
+
 const Home = () => {
-    return <div>Home</div>
+    const { setAuth } = useContext(AuthContext);
+    const navigate = useNavigate();
+
+    const logout = async () => {
+        setAuth({});
+        navigate('/login');
+    }
+
+    return <section>
+        <h1>Home</h1>
+        <br/>
+        <p>You are logged in!</p>
+        <br/>
+        <Link to="/editor">Go to Editor Page</Link>
+        <br/>
+        <Link to="/admin">Go to Admin Page</Link>
+        <br/>
+        <Link to="/lounge">Go to Lounge</Link>
+        <br/>
+        <Link to="/linkpage">Go to Links page</Link>
+        <div className="flexGrow">
+            <button onClose={logout}>Sign Out</button>
+        </div>
+    </section>
 }
 
 export default Home;
